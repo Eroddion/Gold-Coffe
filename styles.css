@@ -8,41 +8,41 @@
   --green-dark: #14271F;
   --espresso: #2A1A12;
   --paper: #F7F5EF;
+  --cream: #F7F5EF;
+  --ink: #2A1A12;
   --white: #FFFFFF;
   --line: #E4DCC6;
 
-  /* Transición de tema: más larga y con curva ease-in-out (arranca y termina suave) */
   --fade-time: 1.2s;
   --fade-ease: cubic-bezier(.45, 0, .55, 1);
 
-  /* Fuente 1/6 (Original). Las otras 5 están más abajo, en html[data-font="2"] a "6" */
   --font-title: "Young Serif", Georgia, "Times New Roman", serif;
   --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --title-weight: 400;
 }
 
-/* ----- Las 6 combinaciones de fuentes (botón "Fuente" del menú del croissant) ----- */
-html[data-font="2"] { /* Clásica */
+/* ----- Las 6 combinaciones de fuentes ----- */
+html[data-font="2"] {
   --font-title: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Lora", Georgia, "Times New Roman", serif;
   --title-weight: 700;
 }
-html[data-font="3"] { /* Moderna */
+html[data-font="3"] {
   --font-title: "Montserrat", "Segoe UI", Arial, sans-serif;
   --font-body: "Open Sans", system-ui, "Segoe UI", Arial, sans-serif;
   --title-weight: 700;
 }
-html[data-font="4"] { /* Cursiva */
+html[data-font="4"] {
   --font-title: "Pacifico", "Brush Script MT", cursive;
   --font-body: "Nunito", system-ui, "Segoe UI", Arial, sans-serif;
   --title-weight: 400;
 }
-html[data-font="5"] { /* Digital */
+html[data-font="5"] {
   --font-title: "Space Grotesk", system-ui, "Segoe UI", Arial, sans-serif;
   --font-body: "IBM Plex Mono", "Courier New", monospace;
   --title-weight: 700;
 }
-html[data-font="6"] { /* Redonda */
+html[data-font="6"] {
   --font-title: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Quicksand", system-ui, "Segoe UI", Arial, sans-serif;
   --title-weight: 600;
@@ -96,6 +96,8 @@ a:hover { color: var(--green); }
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 1.25rem;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
 }
 
 /* ----- Botones personalizados ----- */
@@ -112,21 +114,21 @@ a:hover { color: var(--green); }
 }
 .btn-gold {
   background: var(--gold);
-  color: var(--espresso);
+  color: var(--ink);
 }
 .btn-gold:hover {
   background: #F0BB46;
-  color: var(--espresso);
+  color: var(--ink);
   transform: translateY(-3px);
   box-shadow: 0 8px 18px rgba(0, 0, 0, .25);
 }
 .btn-outline {
   background: transparent;
-  color: var(--paper);
-  border-color: var(--paper);
+  color: var(--cream);
+  border-color: var(--cream);
 }
 .btn-outline:hover {
-  background: var(--paper);
+  background: var(--cream);
   color: var(--green);
   transform: translateY(-3px);
 }
@@ -135,16 +137,16 @@ a:hover { color: var(--green); }
   font-size: .95rem;
   background: var(--green);
   border-color: var(--green);
-  color: var(--paper);
+  color: var(--cream);
 }
 .btn-small:hover {
   background: var(--gold);
   border-color: var(--gold);
-  color: var(--espresso);
+  color: var(--ink);
 }
 .btn-block { width: 100%; font-size: 1.1rem; margin-top: 1.25rem; }
 
-/* ----- Encabezado y navegación ----- */
+/* ----- Encabezado, Auth Google y Carrito ----- */
 .site-header {
   position: sticky;
   top: 0;
@@ -175,7 +177,7 @@ a:hover { color: var(--green); }
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .25rem 1.5rem;
+  gap: .25rem 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -193,10 +195,56 @@ a:hover { color: var(--green); }
   border-bottom-color: var(--gold);
 }
 
-/* ----- Menú desplegable de croissant (por clic) ----- */
-.dropdown {
-  position: relative;
+.btn-auth {
+  padding: .45rem 1rem;
+  font-size: .9rem;
 }
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .25rem .65rem;
+  background: var(--white);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.user-pill img {
+  border-radius: 50%;
+}
+.logout-mini {
+  background: transparent;
+  border: 0;
+  color: var(--gold-deep);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.cart-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .85rem;
+  background: var(--green);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cart-badge {
+  background: var(--gold);
+  color: var(--ink);
+  padding: .05rem .45rem;
+  border-radius: 999px;
+  font-size: .8rem;
+}
+
+/* ----- Menú desplegable de croissant (por clic) ----- */
+.dropdown { position: relative; }
 
 .croissant-btn {
   display: inline-flex;
@@ -237,6 +285,7 @@ a:hover { color: var(--green); }
   top: calc(100% + 10px);
   right: 0;
   min-width: 190px;
+  max-width: calc(100vw - 1.5rem);
   margin: 0;
   padding: .5rem;
   list-style: none;
@@ -258,9 +307,7 @@ a:hover { color: var(--green); }
   transform: translateY(0) scale(1);
 }
 
-.dropdown-menu li {
-  margin: 0;
-}
+.dropdown-menu li { margin: 0; }
 
 .dropdown-option {
   display: block;
@@ -280,12 +327,11 @@ a:hover { color: var(--green); }
 .dropdown-option:hover,
 .dropdown-option:focus-visible {
   background: var(--green);
-  color: var(--paper);
+  color: var(--cream);
   padding-left: 1.15rem;
   outline: none;
 }
 
-/* ----- Botón "Fuente" en el menú del croissant ----- */
 .font-cycle {
   display: flex;
   align-items: center;
@@ -294,7 +340,7 @@ a:hover { color: var(--green); }
 }
 
 .font-cycle-name {
-  min-width: 7.2rem; /* ancho fijo: el menú no cambia de tamaño al cambiar de fuente */
+  min-width: 7.2rem;
   padding: .15rem .6rem;
   border-radius: 999px;
   background: var(--green);
@@ -311,7 +357,7 @@ a:hover { color: var(--green); }
   color: #2A1A12;
 }
 
-/* ----- Interruptor Modo Claro / Oscuro en el menú del croissant ----- */
+/* ----- Interruptor Modo Claro / Oscuro ----- */
 .dropdown-divider {
   height: 1px;
   background: var(--line);
@@ -362,7 +408,6 @@ a:hover { color: var(--green); }
     0 1px 0 rgba(255, 255, 255, .85);
 }
 
-/* Círculo deslizable con rotación suave */
 .theme-thumb {
   position: absolute;
   top: 3px;
@@ -380,7 +425,6 @@ a:hover { color: var(--green); }
   z-index: 2;
 }
 
-/* Brillo del círculo: es fijo, así el color de fondo sí se puede animar */
 .theme-thumb::before {
   content: "";
   position: absolute;
@@ -410,21 +454,18 @@ a:hover { color: var(--green); }
     color .9s var(--fade-ease);
 }
 
-/* Modo claro: solecito visible a la izquierda */
 .theme-icon--sun {
   color: var(--gold);
   opacity: 1;
   transform: scale(1) rotate(0deg);
 }
 
-/* Modo oscuro: lunita visible a la derecha */
 .theme-icon--moon {
   color: var(--gold);
   opacity: 0;
   transform: scale(.75) rotate(-25deg);
 }
 
-/* Al activar modo oscuro: desliza + rota suavemente y muestra la lunita */
 .theme-switch input:checked + .theme-track {
   background: #3A3B3D;
   box-shadow:
@@ -457,10 +498,8 @@ a:hover { color: var(--green); }
   outline-offset: 3px;
 }
 
-/* ----- Nuevo cuadro emergente (modal) ----- */
-.modal-backdrop[hidden] {
-  display: none;
-}
+/* ----- Modal ----- */
+.modal-backdrop[hidden] { display: none; }
 
 .modal-backdrop {
   position: fixed;
@@ -479,8 +518,9 @@ a:hover { color: var(--green); }
   background: var(--paper);
   color: var(--espresso);
   width: 100%;
-  max-width: 620px;
+  max-width: 640px;
   max-height: 88vh;
+  max-height: 88dvh;
   overflow-y: auto;
   border-radius: 18px;
   border: 3px solid var(--gold);
@@ -499,10 +539,7 @@ a:hover { color: var(--green); }
   margin-bottom: 1rem;
 }
 
-.modal-header h2 {
-  margin: 0;
-  font-size: 1.65rem;
-}
+.modal-header h2 { margin: 0; font-size: 1.65rem; }
 
 .modal-close {
   width: 36px;
@@ -547,16 +584,8 @@ a:hover { color: var(--green); }
   border-radius: 12px;
 }
 
-.modal-item h3 {
-  margin: 0 0 .25rem;
-  font-size: 1.05rem;
-}
-
-.modal-item p {
-  margin: 0;
-  font-size: .9rem;
-  opacity: .85;
-}
+.modal-item h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.modal-item p { margin: 0; font-size: .9rem; opacity: .85; }
 
 .modal-tag {
   flex-shrink: 0;
@@ -574,20 +603,14 @@ a:hover { color: var(--green); }
 }
 
 @keyframes popInModal {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* ----- Portada ----- */
 .hero {
   background: var(--green);
-  color: var(--paper);
+  color: var(--cream);
   padding: 4rem 0;
 }
 .hero-grid {
@@ -614,13 +637,145 @@ a:hover { color: var(--green); }
   padding: 4.5rem 0;
   scroll-margin-top: 70px;
 }
-.section-alt  { background: var(--white); }
-.section-dark { background: var(--green); color: var(--paper); }
+.section-alt { background: var(--white); }
+.section-dark { background: var(--green); color: var(--cream); }
 .section-dark a { color: var(--gold); }
-.section-dark a:hover { color: var(--white); }
-.section-intro { font-size: 1.1rem; margin-bottom: 2rem; }
+.section-dark a:hover { color: #FFFFFF; }
+.section-intro { font-size: 1.1rem; margin-bottom: 1.5rem; }
 
-/* ----- Tarjetas (CSS Grid) ----- */
+/* ----- Pestañas de menú & Carrito ----- */
+.menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 1.75rem;
+}
+.tab-btn {
+  padding: .5rem 1.15rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--espresso);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--green);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.cat-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .15rem .6rem;
+  margin-bottom: .4rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold-deep);
+}
+.qty-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 700;
+}
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--espresso);
+  font-weight: 700;
+  cursor: pointer;
+}
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .9rem 1rem;
+  margin: 1rem 0;
+  background: var(--white);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  font-size: 1.1rem;
+}
+.session-banner {
+  padding: .7rem .9rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  font-size: .9rem;
+}
+
+/* ----- Panel de Monitoreo en Tiempo Real (20 Equipos) ----- */
+.monitor-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.monitor-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: .9rem;
+}
+.badge-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.badge-dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.dot-free::before { background: #2E8B57; }
+.dot-reserved::before { background: var(--gold); }
+.dot-busy::before { background: #D9383A; }
+
+.pc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 1rem;
+}
+.pc-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  padding: 1.1rem .75rem;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  color: var(--espresso);
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.pc-code { font-family: var(--font-title); font-size: 1.2rem; }
+.pc-status {
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+}
+.pc-disponible { border-color: #2E8B57; }
+.pc-disponible .pc-status { background: rgba(46, 139, 87, .16); color: #2E8B57; }
+.pc-disponible:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(46, 139, 87, .22); }
+.pc-reservado { border-color: var(--gold); opacity: .85; cursor: not-allowed; }
+.pc-reservado .pc-status { background: var(--gold-soft); color: var(--gold-deep); }
+.pc-ocupado { border-color: #D9383A; opacity: .75; cursor: not-allowed; }
+.pc-ocupado .pc-status { background: #FDECEC; color: #8E1B1B; }
+
+/* ----- Tarjetas ----- */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -661,7 +816,7 @@ a:hover { color: var(--green); }
 }
 .card-body .btn { align-self: flex-start; }
 
-/* ----- Nosotros (Flexbox) ----- */
+/* ----- Nosotros ----- */
 .about {
   display: flex;
   align-items: center;
@@ -704,7 +859,6 @@ a:hover { color: var(--green); }
   gap: 2rem;
   margin-top: 2rem;
 }
-
 .offer-card {
   background: var(--paper);
   color: var(--espresso);
@@ -714,19 +868,8 @@ a:hover { color: var(--green); }
   text-align: center;
   box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
 }
-
-.offer-card h3 {
-  color: var(--green);
-  margin-bottom: .5rem;
-}
-
-.offer-schedule {
-  margin: 0 auto 1.25rem;
-  font-size: .95rem;
-  color: var(--espresso);
-  opacity: .85;
-}
-
+.offer-card h3 { color: var(--green); margin-bottom: .5rem; }
+.offer-schedule { margin: 0 auto 1.25rem; font-size: .95rem; color: var(--espresso); opacity: .85; }
 .countdown {
   font-family: var(--font-body);
   font-size: clamp(2.1rem, 4.5vw, 3.1rem);
@@ -740,13 +883,7 @@ a:hover { color: var(--green); }
   margin: 0 auto 1rem;
   max-width: 280px;
 }
-
-.offer-status {
-  margin: 0 auto;
-  font-size: .95rem;
-  font-weight: 500;
-  color: var(--gold-deep);
-}
+.offer-status { margin: 0 auto; font-size: .95rem; font-weight: 500; color: var(--gold-deep); }
 
 /* ----- Tabla ----- */
 .table-wrap {
@@ -756,31 +893,17 @@ a:hover { color: var(--green); }
   background: var(--white);
   box-shadow: 0 6px 18px rgba(30, 58, 52, .12);
 }
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-caption {
-  padding: .8rem 1rem;
-  text-align: left;
-  font-weight: 700;
-  color: var(--green);
-}
-th, td {
-  padding: .85rem 1rem;
-  text-align: center;
-}
+table { width: 100%; border-collapse: collapse; }
+caption { padding: .8rem 1rem; text-align: left; font-weight: 700; color: var(--green); }
+th, td { padding: .85rem 1rem; text-align: center; }
 th:first-child, tbody th { text-align: left; }
-thead th {
-  background: var(--green);
-  color: var(--paper);
-}
+thead th { background: var(--green); color: var(--cream); }
 tbody th { font-weight: 500; }
 tbody tr { border-top: 1px solid var(--line); }
 tbody tr:nth-child(even) { background: var(--paper); }
 tbody tr:hover { background: var(--gold-soft); }
 
-/* ----- Formulario (dentro del modal de Reserva) ----- */
+/* ----- Formularios y Alertas ----- */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -818,7 +941,6 @@ legend { padding: 0; margin-bottom: .35rem; }
 .radio { display: inline-flex; align-items: center; gap: .4rem; font-weight: 500; cursor: pointer; }
 .radio input { accent-color: var(--green); width: 1.1rem; height: 1.1rem; }
 
-/* ----- Avisos de horario en Reserva ----- */
 .reserva-alert {
   margin-top: 1rem;
   padding: .85rem 1rem;
@@ -827,20 +949,10 @@ legend { padding: 0; margin-bottom: .35rem; }
   font-weight: 600;
   line-height: 1.4;
 }
+.reserva-alert--error { background: #FDECEC; color: #8E1B1B; border: 2px solid #D9383A; }
+.reserva-alert--warning { background: #FFF6D6; color: #7A5200; border: 2px solid #E0A526; }
 
-.reserva-alert--error {
-  background: #FDECEC;
-  color: #8E1B1B;
-  border: 2px solid #D9383A;
-}
-
-.reserva-alert--warning {
-  background: #FFF6D6;
-  color: #7A5200;
-  border: 2px solid #E0A526;
-}
-
-/* ----- Paleta de Modo Oscuro ----- */
+/* ----- Modo Oscuro ----- */
 html.dark-mode {
   --paper: #141917;
   --white: #1C2421;
@@ -850,27 +962,11 @@ html.dark-mode {
   --gold-deep: #F0B93A;
 }
 
-html.dark-mode .site-header {
-  background: #141917;
-}
-
-html.dark-mode .croissant-btn {
-  background: #1C2421;
-  color: var(--gold);
-  border-color: var(--line);
-}
-
-html.dark-mode .dropdown-menu,
-html.dark-mode .modal-box,
-html.dark-mode .offer-card {
-  background: #1C2421;
-  color: var(--espresso);
-}
-
-html.dark-mode .offer-card h3 {
-  color: var(--gold);
-}
-
+html.dark-mode .site-header { background: #141917; }
+html.dark-mode .brand { color: var(--gold); }
+html.dark-mode .croissant-btn { background: #1C2421; color: var(--gold); border-color: var(--line); }
+html.dark-mode .dropdown-menu, html.dark-mode .modal-box, html.dark-mode .offer-card { background: #1C2421; color: var(--espresso); }
+html.dark-mode .offer-card h3 { color: var(--gold); }
 html.dark-mode .countdown,
 html.dark-mode .modal-close,
 html.dark-mode .modal-item,
@@ -886,22 +982,10 @@ html.dark-mode textarea {
   color: var(--espresso);
   border-color: #2E3A35;
 }
+html.dark-mode .countdown { color: var(--gold); }
+html.dark-mode tbody tr:nth-child(even) { background: rgba(255, 255, 255, .03); }
+html.dark-mode tbody tr:hover { background: rgba(224, 165, 38, .16); }
 
-html.dark-mode .countdown {
-  color: var(--gold);
-}
-
-html.dark-mode tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, .03);
-}
-
-html.dark-mode tbody tr:hover {
-  background: rgba(224, 165, 38, .16);
-}
-
-/* ----- Cambio de tema suave -----
-   El JavaScript agrega la clase .theme-fade solo durante el cambio de tema,
-   así el degradado es largo y suave sin volver lentos los efectos hover. */
 html.theme-fade *,
 html.theme-fade *::before,
 html.theme-fade *::after {
@@ -910,12 +994,8 @@ html.theme-fade *::after {
   transition-timing-function: var(--fade-ease) !important;
 }
 
-/* Con "reducir movimiento" activado en el sistema: el degradado de color se
-   mantiene (no es un movimiento brusco), pero el círculo ya no da la vuelta. */
 @media (prefers-reduced-motion: reduce) {
-  .theme-switch input:checked + .theme-track .theme-thumb {
-    transform: translateX(-34px);
-  }
+  .theme-switch input:checked + .theme-track .theme-thumb { transform: translateX(-34px); }
 }
 
 /* ----- Pie de página ----- */
@@ -924,29 +1004,27 @@ html.theme-fade *::after {
   color: #E8DFC9;
   padding-top: 3rem;
 }
-html.dark-mode .site-footer {
-  background: #0D110F;
-}
+html.dark-mode .site-footer { background: #0D110F; }
 .site-footer h3 { color: var(--gold); }
 .site-footer a { color: #E8DFC9; text-underline-offset: 3px; }
 .site-footer a:hover { color: var(--gold); }
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
+.footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 .footer-grid ul { margin: 0; padding: 0; list-style: none; }
 .footer-grid li { margin-bottom: .4rem; }
 .copyright {
   max-width: none;
   margin: 2.5rem 0 0;
   padding: 1.2rem;
+  padding-bottom: calc(1.2rem + env(safe-area-inset-bottom));
   text-align: center;
   font-size: .9rem;
   border-top: 1px solid rgba(232, 223, 201, .2);
 }
 
-/* ===== Diseño responsivo ===== */
+/* ===== Responsivo ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+h1, h2, h3, p, li, td, th { overflow-wrap: break-word; }
+
 @media (max-width: 860px) {
   .hero { padding: 3rem 0; }
   .hero-grid, .footer-grid { grid-template-columns: 1fr; }
@@ -956,20 +1034,52 @@ html.dark-mode .site-footer {
 }
 
 @media (max-width: 760px) {
-  .offers-grid {
-    grid-template-columns: 1fr;
-  }
+  .offers-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .dropdown { position: static; }
+  .dropdown-menu { top: calc(100% + 12px); right: max(.75rem, env(safe-area-inset-right)); }
 }
 
 @media (max-width: 560px) {
-  .header-inner { justify-content: center; }
-  .nav-list { justify-content: center; gap: .25rem 1.1rem; }
+  .header-inner { justify-content: center; gap: .35rem .85rem; padding-top: .4rem; padding-bottom: .4rem; }
+  .brand { font-size: 1.25rem; gap: .5rem; }
+  .brand img { width: 34px; height: 34px; }
+  .nav-list { justify-content: center; gap: .2rem .8rem; }
   .form-grid { grid-template-columns: 1fr; }
   .hero-actions .btn { flex: 1 1 100%; }
-  th, td { padding: .7rem .6rem; font-size: .95rem; }
+  .modal-backdrop { padding: .75rem; }
+  .modal-box { padding: 1.25rem 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
+}
+/* ----- Insignia de Inventario (Stock) ----- */
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .45rem;
+  flex-wrap: wrap;
+}
+.stock-badge {
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .15rem .55rem;
+  border-radius: 999px;
+  background: rgba(46, 139, 87, .15);
+  color: #2E8B57;
+}
+.stock-badge.stock-empty {
+  background: #FDECEC;
+  color: #8E1B1B;
+}
+.add-to-cart:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
 }
