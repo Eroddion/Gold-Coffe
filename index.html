@@ -379,7 +379,11 @@
       }
     });
 
+    let closeTimer;
+
     function openModal(targetId) {
+      clearTimeout(closeTimer);
+      modalBackdrop.classList.remove('closing');
       dropdown.classList.remove('open');
       croissantBtn.setAttribute('aria-expanded', 'false');
 
@@ -401,8 +405,19 @@
     });
 
     function closeModal() {
-      modalBackdrop.hidden = true;
+      if (modalBackdrop.hidden || modalBackdrop.classList.contains('closing')) return;
       document.body.style.overflow = '';
+
+      // Con "reducir movimiento" se cierra al instante; si no, se desvanece suavemente
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        modalBackdrop.hidden = true;
+        return;
+      }
+      modalBackdrop.classList.add('closing');
+      closeTimer = setTimeout(() => {
+        modalBackdrop.hidden = true;
+        modalBackdrop.classList.remove('closing');
+      }, 320);
     }
 
     modalClose.addEventListener('click', closeModal);
@@ -742,6 +757,8 @@
     const modalMenuSummary = document.getElementById("modalMenuSummaryList");
     let activeFilter = "todos";
 
+    let animateNextRender = false;
+
     function renderCatalogViews() {
       const sortedItems = [...catalogItems].sort(
         (a, b) => (ORDER_BY_ID[a.id] ?? 999) - (ORDER_BY_ID[b.id] ?? 999)
@@ -774,6 +791,13 @@
           </article>
         `;
       }).join("");
+
+      if (animateNextRender) {
+        animateNextRender = false;
+        menuGrid.querySelectorAll(".card").forEach((card, i) => card.style.setProperty("--i", i));
+        menuGrid.classList.add("is-entering");
+        setTimeout(() => menuGrid.classList.remove("is-entering"), 1400);
+      }
 
       menuGrid.querySelectorAll(".add-to-cart:not([disabled])").forEach((btn) => {
         btn.addEventListener("click", () => addToCart(btn.dataset.id));
@@ -810,6 +834,7 @@
         document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
         activeFilter = tab.dataset.filter;
+        animateNextRender = true;
         renderCatalogViews();
       });
     });
@@ -837,7 +862,14 @@
     function saveCart() {
       localStorage.setItem("goldCoffeCart", JSON.stringify(cart));
       const totalQty = cart.reduce((acc, item) => acc + item.cantidad, 0);
-      document.getElementById("cartCount").textContent = totalQty;
+      const cartCountEl = document.getElementById("cartCount");
+      const prevQty = Number(cartCountEl.textContent) || 0;
+      cartCountEl.textContent = totalQty;
+      if (totalQty !== prevQty) {
+        cartCountEl.classList.remove("bump");
+        void cartCountEl.offsetWidth; // reinicia la animación
+        cartCountEl.classList.add("bump");
+      }
       renderCartModal();
     }
 

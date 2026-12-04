@@ -989,7 +989,7 @@ html.dark-mode tbody tr:hover { background: rgba(224, 165, 38, .16); }
 html.theme-fade *,
 html.theme-fade *::before,
 html.theme-fade *::after {
-  transition-property: background-color, color, border-color, box-shadow, fill, stroke, opacity, transform !important;
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke, opacity, transform, visibility !important;
   transition-duration: var(--fade-time) !important;
   transition-timing-function: var(--fade-ease) !important;
 }
@@ -1082,4 +1082,241 @@ h1, h2, h3, p, li, td, th { overflow-wrap: break-word; }
   opacity: .55;
   cursor: not-allowed;
   transform: none;
+}
+
+/* =====================================================================
+   ANIMACIONES SUAVES Y DETALLADAS
+   (todo se apaga solo si el sistema pide "reducir movimiento")
+   ===================================================================== */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);   /* arranca rápido y frena muy suave al final */
+  --ease-soft: cubic-bezier(.4, 0, .2, 1);    /* para colores y sombras */
+}
+
+/* Base: los colores cambian con más agilidad al pasar el cursor.
+   (El cambio de tema claro/oscuro usa su propio tiempo largo, más arriba.) */
+*, *::before, *::after {
+  transition:
+    background-color .4s var(--ease-soft),
+    color .35s var(--ease-soft),
+    border-color .35s var(--ease-soft),
+    box-shadow .45s var(--ease-soft);
+}
+
+/* ----- Botones: se elevan suave, brillan y se "hunden" al pulsar ----- */
+.btn, .cart-nav-btn, .tab-btn, .qty-btn, .croissant-btn, .modal-close {
+  transition:
+    transform .45s var(--ease-out),
+    background-color .35s var(--ease-soft),
+    color .35s var(--ease-soft),
+    border-color .35s var(--ease-soft),
+    box-shadow .45s var(--ease-out);
+}
+.btn { position: relative; overflow: hidden; }
+.btn-small:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .18);
+}
+.cart-nav-btn:hover,
+.tab-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .16);
+}
+.btn:disabled:hover { transform: none; box-shadow: none; }
+.btn:active, .cart-nav-btn:active, .tab-btn:active, .qty-btn:active, .modal-close:active {
+  transform: translateY(0) scale(.97);
+  transition-duration: .12s;
+}
+
+/* Destello dorado que cruza el botón al pasar el cursor */
+.btn-gold::after,
+.btn-small:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .42) 50%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform .8s var(--ease-out);
+  pointer-events: none;
+}
+.btn-gold:hover::after,
+.btn-small:not(:disabled):hover::after { transform: translateX(130%); }
+
+/* ----- Enlaces del menú: el subrayado dorado crece desde la izquierda ----- */
+.nav-list a {
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 3px no-repeat border-box;
+  transition: background-size .45s var(--ease-out), color .3s var(--ease-soft);
+}
+.nav-list a:hover {
+  background-size: 100% 3px;
+  border-bottom-color: transparent;
+}
+
+/* ----- Tarjetas y bloques: se elevan con suavidad ----- */
+.card,
+.offer-card,
+.pc-card,
+.modal-item {
+  transition:
+    transform .55s var(--ease-out),
+    box-shadow .55s var(--ease-out),
+    border-color .4s var(--ease-soft),
+    background-color .4s var(--ease-soft),
+    opacity .35s var(--ease-soft);
+}
+.card img {
+  transition: transform .9s var(--ease-out);
+}
+.card:hover img { transform: scale(1.07); }   /* la foto se acerca despacio */
+
+.offer-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, .32);
+}
+.modal-item:hover {
+  transform: translateX(4px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 16px rgba(30, 58, 52, .14);
+}
+.pc-disponible:active { transform: translateY(-1px) scale(.97); transition-duration: .12s; }
+
+.about-img {
+  transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
+}
+.about-img:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 14px 14px 0 var(--green);
+}
+tbody tr { transition: background-color .3s var(--ease-soft); }
+
+/* ----- Campos del formulario ----- */
+input, select, textarea {
+  transition:
+    border-color .3s var(--ease-soft),
+    box-shadow .4s var(--ease-out),
+    background-color .3s var(--ease-soft);
+}
+
+/* ----- Menú desplegable del croissant ----- */
+.dropdown-menu {
+  transition:
+    opacity .25s var(--ease-soft),
+    transform .3s var(--ease-soft),
+    visibility 0s linear .3s;
+}
+.dropdown.open .dropdown-menu {
+  transition:
+    opacity .35s var(--ease-soft),
+    transform .55s var(--ease-out),
+    visibility 0s;
+}
+.dropdown-option {
+  transition:
+    background-color .3s var(--ease-soft),
+    color .3s var(--ease-soft),
+    padding-left .4s var(--ease-out);
+}
+.dropdown.open .dropdown-menu > li {
+  animation: menuItemIn .5s var(--ease-out) backwards;
+}
+.dropdown.open .dropdown-menu > li:nth-child(1) { animation-delay: 0.06s; }
+.dropdown.open .dropdown-menu > li:nth-child(2) { animation-delay: 0.11s; }
+.dropdown.open .dropdown-menu > li:nth-child(3) { animation-delay: 0.16s; }
+.dropdown.open .dropdown-menu > li:nth-child(4) { animation-delay: 0.21s; }
+.dropdown.open .dropdown-menu > li:nth-child(5) { animation-delay: 0.26s; }
+.dropdown.open .dropdown-menu > li:nth-child(6) { animation-delay: 0.31s; }
+.dropdown.open .dropdown-menu > li:nth-child(7) { animation-delay: 0.36s; }
+
+@keyframes menuItemIn {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ----- Ventanas (Menú, Precios, Reservar, Carrito) ----- */
+.modal-backdrop { animation: backdropIn .45s var(--ease-soft) both; }
+.modal-box      { animation: modalIn .6s var(--ease-out) both; }
+
+.modal-backdrop.closing { animation: backdropOut .32s var(--ease-soft) forwards; }
+.modal-backdrop.closing .modal-box { animation: modalOut .32s var(--ease-soft) forwards; }
+
+@keyframes backdropIn {
+  from { opacity: 0; backdrop-filter: blur(0); }
+  to   { opacity: 1; backdrop-filter: blur(4px); }
+}
+@keyframes backdropOut {
+  from { opacity: 1; backdrop-filter: blur(4px); }
+  to   { opacity: 0; backdrop-filter: blur(0); }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(28px) scale(.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes modalOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(16px) scale(.96); }
+}
+
+/* El contenido de la ventana aparece escalonado, de arriba hacia abajo */
+.modal-header { animation: riseIn .55s var(--ease-out) .08s backwards; }
+.modal-panel > * { animation: riseIn .6s var(--ease-out) backwards; }
+.modal-panel > *:nth-child(1) { animation-delay: 0.14s; }
+.modal-panel > *:nth-child(2) { animation-delay: 0.21s; }
+.modal-panel > *:nth-child(3) { animation-delay: 0.28s; }
+.modal-panel > *:nth-child(4) { animation-delay: 0.35s; }
+.modal-panel > *:nth-child(5) { animation-delay: 0.42s; }
+.modal-panel > *:nth-child(6) { animation-delay: 0.49s; }
+.modal-panel > *:nth-child(7) { animation-delay: 0.56s; }
+.modal-panel > *:nth-child(8) { animation-delay: 0.63s; }
+
+.modal-form .field { animation: riseIn .55s var(--ease-out) backwards; }
+.modal-form .form-grid > .field:nth-child(1) { animation-delay: 0.20s; }
+.modal-form .form-grid > .field:nth-child(2) { animation-delay: 0.25s; }
+.modal-form .form-grid > .field:nth-child(3) { animation-delay: 0.30s; }
+.modal-form .form-grid > .field:nth-child(4) { animation-delay: 0.35s; }
+.modal-form .form-grid > .field:nth-child(5) { animation-delay: 0.40s; }
+.modal-form .form-grid > .field:nth-child(6) { animation-delay: 0.45s; }
+.modal-form .form-grid > .field:nth-child(7) { animation-delay: 0.50s; }
+.modal-form .form-grid > .field:nth-child(8) { animation-delay: 0.55s; }
+.modal-form .form-grid > .field:nth-child(9) { animation-delay: 0.60s; }
+.modal-form .form-grid > .field:nth-child(10) { animation-delay: 0.65s; }
+
+.modal-form .btn-block { animation: riseIn .55s var(--ease-out) .5s backwards; }
+
+/* Productos del resumen del menú: entran uno tras otro */
+#modalMenuSummaryList .modal-item { animation: riseIn .55s var(--ease-out) backwards; }
+#modalMenuSummaryList .modal-item:nth-child(1) { animation-delay: 0.20s; }
+#modalMenuSummaryList .modal-item:nth-child(2) { animation-delay: 0.24s; }
+#modalMenuSummaryList .modal-item:nth-child(3) { animation-delay: 0.29s; }
+#modalMenuSummaryList .modal-item:nth-child(4) { animation-delay: 0.34s; }
+#modalMenuSummaryList .modal-item:nth-child(5) { animation-delay: 0.38s; }
+#modalMenuSummaryList .modal-item:nth-child(6) { animation-delay: 0.42s; }
+#modalMenuSummaryList .modal-item:nth-child(7) { animation-delay: 0.47s; }
+#modalMenuSummaryList .modal-item:nth-child(8) { animation-delay: 0.52s; }
+#modalMenuSummaryList .modal-item:nth-child(9) { animation-delay: 0.56s; }
+#modalMenuSummaryList .modal-item:nth-child(10) { animation-delay: 0.60s; }
+#modalMenuSummaryList .modal-item:nth-child(11) { animation-delay: 0.65s; }
+#modalMenuSummaryList .modal-item:nth-child(12) { animation-delay: 0.70s; }
+
+/* Avisos de reserva/pedido: aparecen deslizándose */
+.reserva-alert { animation: riseIn .45s var(--ease-out); }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* ----- Cambio de pestaña del menú: las tarjetas entran escalonadas ----- */
+.is-entering .card {
+  animation: cardIn .75s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 75ms);
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(32px) scale(.96); }
+}
+
+/* ----- Insignia del carrito: rebote al agregar/quitar ----- */
+.cart-badge { display: inline-block; }
+.cart-badge.bump { animation: badgePop .55s var(--ease-out); }
+@keyframes badgePop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.45); }
+  100% { transform: scale(1); }
 }
