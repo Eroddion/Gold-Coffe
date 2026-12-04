@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold Coffe | Cafetería de especialidad</title>
+  <meta name="description" content="Gold Coffe: café de especialidad, pan horneado cada mañana y mesas para reservar.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <script>
+    // Aplica el tema guardado antes de pintar la página (evita el destello claro al recargar)
+    try {
+      if (localStorage.getItem('goldCoffeTheme') === 'dark') {
+        document.documentElement.classList.add('dark-mode');
+      }
+      const savedFont = localStorage.getItem('goldCoffeFont');
+      if (/^[1-6]$/.test(savedFont)) {
+        document.documentElement.setAttribute('data-font', savedFont);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Young+Serif&family=Playfair+Display:wght@400;700&family=Lora:wght@400;500;700&family=Montserrat:wght@700&family=Open+Sans:wght@400;500;700&family=Pacifico&family=Nunito:wght@400;500;700&family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500;700&family=Fredoka:wght@600&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO con logotipo y MENÚ DE NAVEGACIÓN -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Gold Coffe, ir al inicio">
+        <img src="images/logo.svg" alt="" width="44" height="44">
+        <span>Gold Coffe</span>
+      </a>
+      <nav aria-label="Menú principal">
+        <ul class="nav-list">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#ofertas">Ofertas</a></li>
+
+          <!-- Menú desplegable con icono de croissant (por clic) -->
+          <li class="dropdown" id="croissantDropdown">
+            <button type="button" class="croissant-btn" id="croissantBtn" aria-label="Abrir opciones de menú, precios, reservas y tema" aria-haspopup="true" aria-expanded="false">
+              <svg class="croissant-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.6 13.11c.56-2.42 2.4-4.7 4.7-5.65.58-.24 1.24.14 1.32.76l.66 4.92c.06.46-.22.9-.67 1.03l-4.88 1.44c-.64.19-1.26-.36-1.13-1.01Z"/>
+                <path d="M19.4 13.11c-.56-2.42-2.4-4.7-4.7-5.65-.58-.24 1.24.14 1.32.76l-.66 4.92c-.06.46.22.9.67 1.03l4.88 1.44c.64.19 1.26-.36 1.13-1.01Z"/>
+                <path d="M9.7 7.1c1.45-.52 3.15-.52 4.6 0l-.55 5.4c-.05.45-.43.8-.88.8h-1.74c-.45 0-.83-.35-.88-.8L9.7 7.1Z"/>
+                <path d="M4.4 14.8c-.9.6-1.4 1.45-1.4 2.35 0 1.25 1.15 2.15 2.45 1.85l1.65-.4"/>
+                <path d="M19.6 14.8c.9.6 1.4 1.45 1.4 2.35 0 1.25-1.15 2.15-2.45 1.85l-1.65-.4"/>
+              </svg>
+            </button>
+
+            <ul class="dropdown-menu" id="croissantMenu">
+              <li><button type="button" class="dropdown-option" data-modal="modal-menu">Menú</button></li>
+              <li><button type="button" class="dropdown-option" data-modal="modal-precios">Precios</button></li>
+              <li><button type="button" class="dropdown-option" data-modal="modal-reserva">Reservar</button></li>
+              <li class="dropdown-divider" role="separator"></li>
+              <li>
+                <button type="button" class="dropdown-option font-cycle" id="fontCycleBtn" aria-label="Cambiar fuente de texto">
+                  <span>Fuente</span>
+                  <span class="font-cycle-name" id="fontCycleName" aria-live="polite">1/6 · Original</span>
+                </button>
+              </li>
+              <li class="dropdown-theme-row">
+                <span class="theme-row-label">Tema</span>
+                <label class="theme-switch" for="themeToggle" aria-label="Cambiar entre modo claro y modo oscuro">
+                  <input type="checkbox" id="themeToggle">
+                  <span class="theme-track">
+                    <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <circle cx="12" cy="12" r="4.5"></circle>
+                      <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                    </svg>
+                    <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"></path>
+                    </svg>
+                    <span class="theme-thumb" aria-hidden="true"></span>
+                  </span>
+                </label>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Café dorado, hecho despacio.</h1>
+          <p>Granos de altura tostados cada semana, pan horneado cada mañana y una mesa tranquila para quedarte el tiempo que quieras.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-gold" data-modal="modal-menu">Ver menú</button>
+            <button type="button" class="btn btn-outline" data-modal="modal-reserva">Reservar mesa</button>
+          </div>
+        </div>
+        <img class="hero-img" src="images/hero.svg" alt="Taza de café humeante sobre un plato verde" width="400" height="400">
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: MENÚ (tarjetas) -->
+    <section class="section" id="menu">
+      <div class="container">
+        <h2>Nuestro menú</h2>
+        <p class="section-intro">Cuatro favoritos de la casa. Todos se preparan al momento.</p>
+
+        <div class="cards">
+          <article class="card">
+            <img src="images/espresso.png" alt="Taza de espresso doble con crema sobre una mesa de madera" loading="lazy">
+            <div class="card-body">
+              <h3>Espresso doble</h3>
+              <p>Intenso y aterciopelado, con notas de chocolate y nuez.</p>
+              <p class="price">Desde $35</p>
+              <button type="button" class="btn btn-small" data-modal="modal-reserva">Pedir</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/latte.png" alt="Latte con arte en la espuma en taza blanca" loading="lazy">
+            <div class="card-body">
+              <h3>Latte dorado</h3>
+              <p>Espresso, leche vaporizada y un toque de miel de agave.</p>
+              <p class="price">Desde $55</p>
+              <button type="button" class="btn btn-small" data-modal="modal-reserva">Pedir</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/coldbrew.png" alt="Vaso de cold brew con hielo sobre un posavasos de madera" loading="lazy">
+            <div class="card-body">
+              <h3>Cold brew</h3>
+              <p>Infusionado en frío durante 18 horas. Suave y refrescante.</p>
+              <p class="price">Desde $60</p>
+              <button type="button" class="btn btn-small" data-modal="modal-reserva">Pedir</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <img src="images/croissant.png" alt="Croissant de mantequilla sobre una servilleta de tela" loading="lazy">
+            <div class="card-body">
+              <h3>Croissant de mantequilla</h3>
+              <p>Hojaldrado y crujiente, horneado cada mañana.</p>
+              <p class="price">$45</p>
+              <button type="button" class="btn btn-small" data-modal="modal-reserva">Pedir</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: NOSOTROS (imagen + lista) -->
+    <section class="section section-alt" id="nosotros">
+      <div class="container about">
+        <img class="about-img" src="images/shop.png" alt="Interior de Gold Coffe: barra con letrero dorado, mesas de madera y ventanales con vista a la ciudad" width="501" height="371" loading="lazy">
+        <div>
+          <h2>Una cafetería para quedarse</h2>
+          <p>Gold Coffe nació de una idea sencilla: que el café se tome con calma. Trabajamos con productores de Chiapas y Veracruz y tostamos en pequeños lotes para que cada taza llegue fresca.</p>
+          <h3>Lo que encontrarás aquí</h3>
+          <ul class="check-list">
+            <li>Café de altura tostado cada semana.</li>
+            <li>Leche entera, deslactosada o vegetal sin costo extra.</li>
+            <li>Pan y repostería horneados cada mañana.</li>
+            <li>Wi-Fi gratis y enchufes en todas las mesas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: OFERTAS (2 contadores separados en JavaScript) -->
+    <section class="section section-dark" id="ofertas">
+      <div class="container">
+        <h2>Ofertas</h2>
+
+        <div class="offers-grid">
+          <article class="offer-card">
+            <h3>Promocion de Oro</h3>
+            <p class="offer-schedule">Activa de 7:00 AM a 2:30 PM y de 6:30 PM a 8:00 PM</p>
+            <div class="countdown" id="promoOroTimer">--:--:--</div>
+            <p class="offer-status" id="promoOroStatus">Calculando...</p>
+          </article>
+
+          <article class="offer-card">
+            <h3>Proxima Promocion</h3>
+            <p class="offer-schedule" id="proximaPromoHorario">Siguiente ventana promocional</p>
+            <div class="countdown" id="proximaPromoTimer">--:--:--</div>
+            <p class="offer-status" id="proximaPromoStatus">Calculando...</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NUEVO CUADRO EMERGENTE (MODAL) PARA MENÚ, PRECIOS Y RESERVAS -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Sección</h2>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar cuadro">&times;</button>
+      </div>
+
+      <!-- Contenido 1: Menú -->
+      <div class="modal-panel" id="modal-menu" hidden>
+        <p class="modal-subtitle">Cuatro favoritos de la casa. Todos se preparan al momento.</p>
+        <div class="modal-menu-list">
+          <div class="modal-item">
+            <div>
+              <h3>Espresso doble</h3>
+              <p>Intenso y aterciopelado, con notas de chocolate y nuez.</p>
+            </div>
+            <span class="modal-tag">Desde $35</span>
+          </div>
+          <div class="modal-item">
+            <div>
+              <h3>Latte dorado</h3>
+              <p>Espresso, leche vaporizada y un toque de miel de agave.</p>
+            </div>
+            <span class="modal-tag">Desde $55</span>
+          </div>
+          <div class="modal-item">
+            <div>
+              <h3>Cold brew</h3>
+              <p>Infusionado en frío durante 18 horas. Suave y refrescante.</p>
+            </div>
+            <span class="modal-tag">Desde $60</span>
+          </div>
+          <div class="modal-item">
+            <div>
+              <h3>Croissant de mantequilla</h3>
+              <p>Hojaldrado y crujiente, horneado cada mañana.</p>
+            </div>
+            <span class="modal-tag">$45</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenido 2: Precios -->
+      <div class="modal-panel" id="modal-precios" hidden>
+        <p class="modal-subtitle">Elige el tamaño que mejor te acomode. Precios en pesos mexicanos.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Bebida</th>
+                <th scope="col">Chico</th>
+                <th scope="col">Mediano</th>
+                <th scope="col">Grande</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Espresso</th><td>$35</td><td>$45</td><td>$55</td></tr>
+              <tr><th scope="row">Americano</th><td>$40</td><td>$50</td><td>$60</td></tr>
+              <tr><th scope="row">Capuchino</th><td>$55</td><td>$65</td><td>$75</td></tr>
+              <tr><th scope="row">Latte dorado</th><td>$55</td><td>$65</td><td>$75</td></tr>
+              <tr><th scope="row">Moka con chocolate</th><td>$65</td><td>$75</td><td>$85</td></tr>
+              <tr><th scope="row">Cold brew</th><td>$60</td><td>$70</td><td>$80</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Contenido 3: Reservar -->
+      <div class="modal-panel" id="modal-reserva" hidden>
+        <p class="modal-subtitle">Cuéntanos cuándo vienes y te guardamos un lugar.</p>
+        <form class="modal-form" action="#" method="post">
+          <div class="form-grid">
+            <div class="field">
+              <label for="m-nombre">Nombre completo</label>
+              <input type="text" id="m-nombre" name="nombre" placeholder="Ej. Ana López" required>
+            </div>
+            <div class="field">
+              <label for="m-correo">Correo electrónico</label>
+              <input type="email" id="m-correo" name="correo" placeholder="ana@correo.com" required>
+            </div>
+            <div class="field">
+              <label for="m-telefono">Teléfono</label>
+              <input type="tel" id="m-telefono" name="telefono" placeholder="55 1234 5678">
+            </div>
+            <div class="field">
+              <label for="m-personas">Personas</label>
+              <select id="m-personas" name="personas">
+                <option value="1">1 persona</option>
+                <option value="2" selected>2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+                <option value="5+">5 o más</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-fecha">Fecha</label>
+              <input type="date" id="m-fecha" name="fecha" required>
+            </div>
+            <div class="field">
+              <label for="m-hora">Hora</label>
+              <input type="time" id="m-hora" name="hora" required>
+            </div>
+            <fieldset class="field full">
+              <legend>Zona preferida</legend>
+              <label class="radio"><input type="radio" name="m-zona" value="interior" checked> Interior</label>
+              <label class="radio"><input type="radio" name="m-zona" value="terraza"> Terraza</label>
+            </fieldset>
+            <div class="field full">
+              <label for="m-comentarios">Comentarios</label>
+              <textarea id="m-comentarios" name="comentarios" rows="2" placeholder="Cumpleaños, alergias, silla para bebé..."></textarea>
+            </div>
+          </div>
+          <div id="reservaAlert" class="reserva-alert" role="status" aria-live="polite" hidden></div>
+          <button type="submit" class="btn btn-gold btn-block">Confirmar reserva</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Gold Coffe</h3>
+        <p>Café de especialidad y pan recién horneado en el corazón de la ciudad.</p>
+      </div>
+      <div>
+        <h3>Horario</h3>
+        <ul>
+          <li>Lunes a viernes: 7:00 – 21:00</li>
+          <li>Sábado y domingo: 8:00 – 22:00</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visítanos</h3>
+        <ul>
+          <li>Calle Ejemplo 123, Col. Centro, CDMX</li>
+          <li><a href="tel:+525512345678">55 1234 5678</a></li>
+          <li><a href="https://maps.google.com/" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a></li>
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Gold Coffe. Proyecto integrador de HTML y CSS.</p>
+  </footer>
+
+  <script>
+    // --- 1. Menú desplegable de croissant + Cuadro emergente (modal) ---
+    const dropdown = document.getElementById('croissantDropdown');
+    const croissantBtn = document.getElementById('croissantBtn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalClose = document.getElementById('modalClose');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalPanels = document.querySelectorAll('.modal-panel');
+    const modalTriggers = document.querySelectorAll('[data-modal]');
+
+    const titles = {
+      'modal-menu': 'Nuestro menú',
+      'modal-precios': 'Lista de precios',
+      'modal-reserva': 'Reserva tu mesa'
+    };
+
+    croissantBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle('open');
+      croissantBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+        croissantBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function openModal(targetId) {
+      dropdown.classList.remove('open');
+      croissantBtn.setAttribute('aria-expanded', 'false');
+
+      modalPanels.forEach((panel) => {
+        panel.hidden = panel.id !== targetId;
+      });
+
+      modalTitle.textContent = titles[targetId] || '';
+      modalBackdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    modalTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        openModal(trigger.dataset.modal);
+      });
+    });
+
+    function closeModal() {
+      modalBackdrop.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdown.classList.remove('open');
+        croissantBtn.setAttribute('aria-expanded', 'false');
+        if (!modalBackdrop.hidden) closeModal();
+      }
+    });
+
+    // --- 2. Interruptor Modo Claro / Modo Oscuro ---
+    const themeToggle = document.getElementById('themeToggle');
+    const STORAGE_KEY = 'goldCoffeTheme';
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark-mode', isDark);
+      themeToggle.checked = isDark;
+    }
+
+    const savedTheme = localStorage.getItem(STORAGE_KEY);
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      applyTheme(savedTheme);
+    }
+
+    // Activa el degradado largo solo mientras dura el cambio de tema
+    let fadeTimer;
+    function startThemeFade() {
+      const root = document.documentElement;
+      root.classList.add('theme-fade');
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => root.classList.remove('theme-fade'), 1400);
+    }
+
+    themeToggle.addEventListener('change', () => {
+      const nextTheme = themeToggle.checked ? 'dark' : 'light';
+      localStorage.setItem(STORAGE_KEY, nextTheme);
+      startThemeFade();
+      applyTheme(nextTheme);
+    });
+
+    // --- 2b. Botón de cambio de fuente (6 fuentes, en bucle) ---
+    const fontCycleBtn = document.getElementById('fontCycleBtn');
+    const fontCycleName = document.getElementById('fontCycleName');
+    const FONT_KEY = 'goldCoffeFont';
+    const FONT_NAMES = ['Original', 'Clásica', 'Moderna', 'Cursiva', 'Digital', 'Redonda'];
+
+    let fontIndex = 0; // 0 a 5
+
+    function applyFont(index) {
+      fontIndex = ((index % FONT_NAMES.length) + FONT_NAMES.length) % FONT_NAMES.length; // vuelve a la primera tras la sexta
+      document.documentElement.setAttribute('data-font', String(fontIndex + 1));
+      const label = `${fontIndex + 1}/${FONT_NAMES.length} · ${FONT_NAMES[fontIndex]}`;
+      fontCycleName.textContent = label;
+      fontCycleBtn.setAttribute('aria-label', `Cambiar fuente de texto. Fuente actual: ${FONT_NAMES[fontIndex]}, ${fontIndex + 1} de ${FONT_NAMES.length}`);
+    }
+
+    const savedFont = parseInt(localStorage.getItem(FONT_KEY), 10);
+    applyFont(savedFont >= 1 && savedFont <= FONT_NAMES.length ? savedFont - 1 : 0);
+
+    fontCycleBtn.addEventListener('click', () => {
+      applyFont(fontIndex + 1);
+      localStorage.setItem(FONT_KEY, String(fontIndex + 1));
+    });
+
+    // --- 3. Contadores de Ofertas según hora local del ordenador ---
+    const promoOroTimer = document.getElementById('promoOroTimer');
+    const promoOroStatus = document.getElementById('promoOroStatus');
+    const proximaPromoTimer = document.getElementById('proximaPromoTimer');
+    const proximaPromoStatus = document.getElementById('proximaPromoStatus');
+    const proximaPromoHorario = document.getElementById('proximaPromoHorario');
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function formatDuration(ms) {
+      const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      return `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+    }
+
+    function atToday(hours, minutes) {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes, 0, 0);
+    }
+
+    function updateOfferCounters() {
+      const now = new Date();
+
+      const morningStart = atToday(7, 0);
+      const morningEnd = atToday(14, 30);
+      const eveningStart = atToday(18, 30);
+      const eveningEnd = atToday(20, 0);
+
+      let activeEnd = null;
+      let activeLabel = '';
+
+      if (now >= morningStart && now < morningEnd) {
+        activeEnd = morningEnd;
+        activeLabel = 'Activa ahora (termina a las 2:30 PM)';
+      } else if (now >= eveningStart && now < eveningEnd) {
+        activeEnd = eveningEnd;
+        activeLabel = 'Activa ahora (termina a las 8:00 PM)';
+      }
+
+      if (activeEnd) {
+        promoOroTimer.textContent = formatDuration(activeEnd - now);
+        promoOroStatus.textContent = activeLabel;
+      } else {
+        promoOroTimer.textContent = '00:00:00';
+        promoOroStatus.textContent = 'Sin promoción activa en este horario';
+      }
+
+      let nextStart = null;
+      let nextDesc = '';
+
+      if (now < morningStart) {
+        nextStart = morningStart;
+        nextDesc = 'Inicia hoy a las 7:00 AM (hasta 2:30 PM)';
+      } else if (now < eveningStart) {
+        nextStart = eveningStart;
+        nextDesc = 'Inicia hoy a las 6:30 PM (hasta 8:00 PM)';
+      } else {
+        const tomorrowMorning = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 7, 0, 0, 0);
+        nextStart = tomorrowMorning;
+        nextDesc = 'Inicia mañana a las 7:00 AM (hasta 2:30 PM)';
+      }
+
+      proximaPromoHorario.textContent = nextDesc;
+      proximaPromoTimer.textContent = formatDuration(nextStart - now);
+      proximaPromoStatus.textContent = 'Tiempo restante para comenzar';
+    }
+
+    updateOfferCounters();
+    setInterval(updateOfferCounters, 1000);
+
+    // --- 4. Validación de horario en formulario de reserva ---
+    const reservaForm = document.querySelector('.modal-form');
+    const fechaInput = document.getElementById('m-fecha');
+    const horaInput = document.getElementById('m-hora');
+    const reservaAlert = document.getElementById('reservaAlert');
+
+    function getScheduleForDate(dateStr) {
+      if (!dateStr) return null;
+      const [year, month, day] = dateStr.split('-').map(Number);
+      const dateObj = new Date(year, month - 1, day);
+      if (Number.isNaN(dateObj.getTime())) return null;
+
+      const dayOfWeek = dateObj.getDay(); // 0 = Domingo, 6 = Sábado
+      const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+
+      return {
+        openMinutes: isWeekend ? 8 * 60 : 7 * 60,     // 08:00 fin de semana | 07:00 L-V
+        closeMinutes: isWeekend ? 22 * 60 : 21 * 60   // 22:00 fin de semana | 21:00 L-V
+      };
+    }
+
+    function parseTimeToMinutes(timeStr) {
+      if (!timeStr || !timeStr.includes(':')) return null;
+      const [hh, mm] = timeStr.split(':').map(Number);
+      if (Number.isNaN(hh) || Number.isNaN(mm)) return null;
+      return hh * 60 + mm;
+    }
+
+    function setAlert(type, message) {
+      reservaAlert.className = 'reserva-alert';
+      if (!message) {
+        reservaAlert.hidden = true;
+        reservaAlert.textContent = '';
+        return;
+      }
+      reservaAlert.classList.add(`reserva-alert--${type}`);
+      reservaAlert.textContent = message;
+      reservaAlert.hidden = false;
+    }
+
+    function evaluateBookingTime() {
+      const schedule = getScheduleForDate(fechaInput.value);
+      const selectedMinutes = parseTimeToMinutes(horaInput.value);
+
+      if (!schedule || selectedMinutes === null) {
+        setAlert(null, '');
+        return { valid: true };
+      }
+
+      if (selectedMinutes < schedule.openMinutes || selectedMinutes >= schedule.closeMinutes) {
+        setAlert(
+          'error',
+          'El lugar no estará abierto a la hora seleccionada. Revisa los horarios: Lunes a viernes de 7:00 a 21:00 y sábado y domingo de 8:00 a 22:00.'
+        );
+        return { valid: false };
+      }
+
+      const minutesUntilClose = schedule.closeMinutes - selectedMinutes;
+      if (minutesUntilClose <= 90) {
+        setAlert(
+          'warning',
+          'Advertencia: El ciber cafe cerrara pronto.'
+        );
+        return { valid: true };
+      }
+
+      setAlert(null, '');
+      return { valid: true };
+    }
+
+    fechaInput.addEventListener('change', evaluateBookingTime);
+    horaInput.addEventListener('input', evaluateBookingTime);
+    horaInput.addEventListener('change', evaluateBookingTime);
+
+    reservaForm.addEventListener('submit', (e) => {
+      const result = evaluateBookingTime();
+      if (!result.valid) {
+        e.preventDefault();
+        horaInput.focus();
+      }
+    });
+  </script>
+
+</body>
+</html>
